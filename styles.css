@@ -69,3 +69,25 @@
 .supporting-work .supporting-items>span{padding-top:0}
 .supporting-work .supporting-items a{padding:14px 0}
 @media(max-width:760px){.supporting-work .supporting-items{grid-column:1;grid-row:auto;margin-top:0}}
+
+.project-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  max-width: 100%;
+}
+
+.project-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+}
+
+@media (max-width: 760px) {
+  .experience-row:has(> .project-actions) {
+    flex-wrap: wrap;
+  }
+}

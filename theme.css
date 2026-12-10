@@ -1,0 +1,51 @@
+/* Appearance palettes for Dark, Soft, and Light. */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="mid"] {
+  color-scheme: dark;
+  --ink: #f7f8f2;
+  --muted: #d0d5c9;
+  --bg: #303a31;
+  --panel: #39463b;
+  --line: #667368;
+  --lime: #d4f68e;
+  --sand: #dfd3bb;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #172118;
+  --muted: #48594b;
+  --bg: #f7f9f3;
+  --panel: #e8eee4;
+  --line: #b1c0ae;
+  --lime: #365f21;
+  --sand: #dbe6d4;
+}
+
+/* Legacy components used fixed dark-mode colors; make their readable colors
+   inherit the selected palette instead. */
+:root:is([data-theme="mid"], [data-theme="light"]) :is(nav a, .header-contact, .hero-intro, .page-lede, .approach-copy > p, .approach-points p, .contact-bottom p, .footer-inner > p, .footer-links, .copyright, .experience-row div > p, .experience-dates, .publication-note, .publication-status, .publication-info > p, .publication-meta, .eyebrow, .hero-meta, .art-label, .art-caption) { color: var(--muted); }
+:root:is([data-theme="mid"], [data-theme="light"]) :is(.approach-section, .research-topics, .case-notes section, .case-notes .decision-note) { background: var(--panel); }
+:root:is([data-theme="mid"], [data-theme="light"]) :is(.header-contact, .approach-points, .approach-points > div, .topic-grid article, .case-notes section) { border-color: var(--line); }
+:root:is([data-theme="mid"], [data-theme="light"]) .tile-dark { background: var(--panel); color: var(--ink); }
+:root:is([data-theme="mid"], [data-theme="light"]) .tile-sand { background: var(--sand); color: #1b2719; }
+:root[data-theme="light"] :is(.button-lime, .skip-link) { color: #fff; }
+:root[data-theme="light"] .button-lime:hover { background: #284b19; }
+:root[data-theme="light"] .signal-band { background: #dcecc9; color: #1b3017; }
+:root[data-theme="light"] .status-tag { color: #78530b; border-color: #987634; }
+:root[data-theme="light"] .status-published { color: #365f21; border-color: #718d62; }
+:root[data-theme="mid"] .signal-band { background: #d4f68e; color: #18200e; }
+:root:is([data-theme="mid"], [data-theme="light"]) :is(.core, .fin-node) { background: var(--panel); color: var(--ink); border-color: var(--line); }
+:root:is([data-theme="mid"], [data-theme="light"]) :is(.core-small, .case-notes p, .case-notes li) { color: var(--muted); }
+
+.theme-picker { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .8125rem; }
+.theme-picker select { min-height: 2.75rem; max-width: 8rem; padding: .45rem 2rem .45rem .7rem; border: 1px solid var(--line); border-radius: 0; background-color: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
+.theme-picker select:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+@media (max-width: 760px) { .theme-picker { font-size: .75rem; } }
+
+/* Keep the compact portfolio rows readable at every size. */
+.experience-row div > p { font-size: 1rem; line-height: 1.7; }
+.theme-picker { font-size: .875rem; }
+@media (max-width: 760px) {
+  .site-header { height: auto; min-height: 88px; }
+  .theme-picker { font-size: .875rem; }
+}
