@@ -8,7 +8,7 @@ This repository contains the static source for the portfolio currently published
 - `projects/index.html` and `research/index.html` — project page and legacy publications redirect.
 - `styles.css` — shared layout, typography, and responsive styling; `theme.css` and `theme.js` provide Soft by default and remember any theme the visitor selects.
 - `assets/og-preview.png` — social preview image served by the site. `og-preview.svg` is the editable vector artwork used to make it.
-- `favicon.svg` — browser icon; `resume/neeraj_cv_software_engineer.pdf` — software engineering résumé supplied for the portfolio. The build copies only this named PDF from `resume/`.
+- `favicon.svg` — browser icon; `resume/neeraj_cv.pdf` — résumé linked from the homepage. The build also serves this PDF at the previous software-engineering résumé URL for existing links.
 - `build.mjs` — copies the site inputs into `dist/`.
 - `sitemap.xml` — lists the canonical public pages; `robots.txt` points crawlers to it.
 - `.openai/hosting.json` — Sites project identity and static output configuration (`dist`). Keep the existing project ID when updating this Site.
@@ -26,7 +26,7 @@ npm run build
 python3 -m http.server 4173 --directory dist
 ```
 
-Open <http://localhost:4173/>. The build removes and recreates `dist/`, copying the home page, `projects/`, the legacy publications redirect, shared stylesheet, favicon, only `resume/neeraj_cv_software_engineer.pdf`, `assets/`, `sitemap.xml`, and `robots.txt`. Stop the preview server with Ctrl+C.
+Open <http://localhost:4173/>. The build removes and recreates `dist/`, copying the home page, `projects/`, the legacy publications redirect, shared stylesheet, favicon, the public résumé, `assets/`, `sitemap.xml`, and `robots.txt`. Stop the preview server with Ctrl+C.
 
 Google describes a sitemap as a discovery and crawling hint; it does not guarantee that Google will crawl or index the listed URLs ([Google Search Central](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)).
 
